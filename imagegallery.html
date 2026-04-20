@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Gallery</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #fff;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  padding: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+  filter: brightness(70%) grayscale(20%);
+}
+
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 80%;
+  transition: transform 0.3s ease;
+}
+
+.controls {
+  margin-top: 10px;
+}
+
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  border: none;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #ccc;
+}
+
+.filters {
+  text-align: center;
+  padding: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .gallery img {
+    height: 150px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="filters">
+  <button onclick="filterImages('all')">All</button>
+  <button onclick="filterImages('nature')">Nature</button>
+  <button onclick="filterImages('city')">City</button>
+  <button onclick="filterImages('animals')">Animals</button>
+</div>
+
+<div class="gallery">
+  <img src="https://picsum.photos/id/1015/600/400" data-category="nature">
+  <img src="https://picsum.photos/id/1011/600/400" data-category="nature">
+  <img src="https://picsum.photos/id/1018/600/400" data-category="nature">
+  <img src="https://picsum.photos/id/1020/600/400" data-category="nature">
+
+  <img src="https://picsum.photos/id/1012/600/400" data-category="city">
+  <img src="https://picsum.photos/id/1016/600/400" data-category="city">
+  <img src="https://picsum.photos/id/1024/600/400" data-category="city">
+  <img src="https://picsum.photos/id/1031/600/400" data-category="city">
+
+  <img src="https://picsum.photos/id/237/600/400" data-category="animals">
+  <img src="https://picsum.photos/id/433/600/400" data-category="animals">
+  <img src="https://picsum.photos/id/659/600/400" data-category="animals">
+  <img src="https://picsum.photos/id/593/600/400" data-category="animals">
+</div>
+
+<div class="lightbox" id="lightbox">
+  <img id="lightbox-img">
+  <div class="controls">
+    <button onclick="prevImage()">Prev</button>
+    <button onclick="nextImage()">Next</button>
+    <button onclick="closeLightbox()">Close</button>
+  </div>
+</div>
+
+<script>
+const images = document.querySelectorAll('.gallery img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+let currentIndex = 0;
+
+images.forEach((img, index) => {
+  img.addEventListener('click', () => {
+    currentIndex = index;
+    showImage();
+    lightbox.style.display = 'flex';
+  });
+});
+
+function showImage() {
+  lightboxImg.src = images[currentIndex].src;
+}
+
+function nextImage() {
+  currentIndex = (currentIndex + 1) % images.length;
+  showImage();
+}
+
+function prevImage() {
+  currentIndex = (currentIndex - 1 + images.length) % images.length;
+  showImage();
+}
+
+function closeLightbox() {
+  lightbox.style.display = 'none';
+}
+
+function filterImages(category) {
+  images.forEach(img => {
+    if (category === 'all' || img.dataset.category === category) {
+      img.classList.remove('hidden');
+    } else {
+      img.classList.add('hidden');
+    }
+  });
+}
+</script>
+
+</body>
+</html>
